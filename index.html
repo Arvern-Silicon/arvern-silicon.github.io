@@ -57,7 +57,7 @@
     <h2>What is aRVern?</h2>
     <p><strong>aRVern</strong> is a highly configurable RV32 RISC-V core and an independent IP ecosystem built for IoT and microcontroller-class applications. Written entirely in clean, portable <strong>Verilog-2001</strong> and built on a standard <strong>AHB-Lite</strong> fabric, it delivers commercial-grade predictability under a permissive <strong>BSD 3-Clause</strong> license.</p>
     <p>No proprietary generators, no high-level synthesis wrappers, and no vendor lock-in. Just rock-solid RTL designed by industry veterans who know what it takes to bring a design to mass production.</p>
-    <p>The ecosystem is partitioned into three modular repositories:</p>
+    <p>The ecosystem is partitioned into four modular repositories:</p>
 
     <h2>Repositories</h2>
     <table>
@@ -72,17 +72,22 @@
             <tr>
                 <td>🧠 <strong><a href="https://github.com/Arvern-Silicon/arvern">arvern</a></strong></td>
                 <td><strong>CPU Core</strong></td>
-                <td>A single-issue, in-order, 4-stage <strong>RV32I[E]MBC</strong> RISC-V processor. Features optional M/B/C extensions, S+U privilege modes, Smrnmi NMI, hardware counters, and dual AHB-Lite manager interfaces. Highly parameterized to let designers dial in their perfect sweet spot between silicon area, frequency, and IPC.</td>
+                <td>A single-issue, in-order, 4-stage <strong>RV32I[E]MBC</strong> RISC-V processor. Features optional M/B/C extensions, S+U privilege modes, PMP with Smepmp, Smrnmi resumable NMI, double-trap handling, hardware counters, <strong>RISC-V Debug 1.0</strong> external debug with Sdtrig triggers, and dual AHB-Lite manager interfaces. Highly parameterized to let designers dial in their perfect sweet spot between silicon area, frequency, and IPC.</td>
             </tr>
             <tr>
                 <td>🧩 <strong><a href="https://github.com/Arvern-Silicon/arvern-ips">arvern-ips</a></strong></td>
                 <td><strong>IP Library</strong></td>
-                <td>Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, a custom-CSR peripheral, and a reusable peripheral template.</td>
+                <td>Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, a custom-CSR peripheral, a reusable peripheral template, and the debug transport modules (<strong>JTAG, cJTAG, UART and I2C</strong>) that connect a host to the core's Debug Module.</td>
             </tr>
             <tr>
                 <td>🔌 <strong><a href="https://github.com/Arvern-Silicon/arvern-soc">arvern-soc</a></strong></td>
                 <td><strong>Reference SoCs</strong></td>
-                <td>End-to-end integration examples. Includes an ASIC chip example (with complete synthesis flow) and an FPGA target for the Terasic <strong>DE0-Nano-SoC</strong> board.</td>
+                <td>End-to-end integration examples: an ASIC chip example for synthesis and implementation trials, and a working FPGA system for the Terasic <strong>DE0-Nano-SoC</strong> board with firmware, external debug over any of the four transports, and prebuilt bitstreams.</td>
+            </tr>
+            <tr>
+                <td>🛠️ <strong><a href="https://github.com/Arvern-Silicon/arvern-tools">arvern-tools</a></strong></td>
+                <td><strong>Host Tools</strong></td>
+                <td>Python host-side debug tools for Windows, Linux and macOS: a firmware loader, a command-line debugger, a GDB server for GDB, CLion or VS Code, and a GUI. They drive the UART, I2C and JTAG debug links over ordinary USB adapters.</td>
             </tr>
         </tbody>
     </table>
@@ -91,8 +96,19 @@
     <ul>
         <li><strong>Exploring the architecture?</strong> Read the <strong><a href="https://github.com/Arvern-Silicon/arvern">arvern</a></strong> core README for the ISA specs, CSR inventory, and performance configuration options.</li>
         <li><strong>Building a custom system?</strong> Grab the modular building blocks you need from <strong><a href="https://github.com/Arvern-Silicon/arvern-ips">arvern-ips</a></strong>.</li>
-        <li><strong>Want to see it run?</strong> Check out <strong><a href="https://github.com/Arvern-Silicon/arvern-soc">arvern-soc</a></strong> for ready-to-use ASIC and FPGA reference designs.</li>
+        <li><strong>Want to see it run?</strong> Check out <strong><a href="https://github.com/Arvern-Silicon/arvern-soc">arvern-soc</a></strong> for the DE0-Nano-SoC FPGA system and the ASIC synthesis example.</li>
+        <li><strong>Debugging firmware?</strong> Connect to the core with OpenOCD or a J-Link, or with <strong><a href="https://github.com/Arvern-Silicon/arvern-tools">arvern-tools</a></strong> over UART, I2C or JTAG.</li>
     </ul>
+
+    <h2>Verification</h2>
+    <ul>
+        <li><strong>100 % line, branch and toggle code coverage</strong> of the core and of every IP with its own simulation flow (the shared primitives are exercised through the IPs that use them), with every exclusion argued in the repositories.</li>
+        <li>Passes the official <strong>RISC-V Architectural Certification Tests</strong> on every reference configuration of the core.</li>
+        <li>Directed regressions across timing variants and dozens of RTL configurations, with clean Verilator and VC Static lint.</li>
+    </ul>
+
+    <h2>Latest releases</h2>
+    <p>What changed, and how to upgrade from the preview: the release notes of the <a href="https://github.com/Arvern-Silicon/arvern/blob/main/CHANGELOG.md">core</a>, <a href="https://github.com/Arvern-Silicon/arvern-ips/blob/main/CHANGELOG.md">IPs</a>, <a href="https://github.com/Arvern-Silicon/arvern-soc/blob/main/CHANGELOG.md">SoC examples</a> and <a href="https://github.com/Arvern-Silicon/arvern-tools/blob/main/CHANGELOG.md">tools</a>.</p>
 
     <h2>License</h2>
     <p>All repositories in the <a href="https://github.com/Arvern-Silicon"><strong>Arvern Silicon</strong></a> ecosystem are licensed under the <strong>BSD 3-Clause</strong> license.</p>
