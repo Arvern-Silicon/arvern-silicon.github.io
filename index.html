@@ -57,7 +57,7 @@
     <h2>What is aRVern?</h2>
     <p><strong>aRVern</strong> is a highly configurable RV32 RISC-V core and an independent IP ecosystem built for IoT and microcontroller-class applications. Written entirely in clean, portable <strong>Verilog-2001</strong> and built on a standard <strong>AHB-Lite</strong> fabric, it delivers commercial-grade predictability under a permissive <strong>BSD 3-Clause</strong> license.</p>
     <p>No proprietary generators, no high-level synthesis wrappers, and no vendor lock-in. Just rock-solid RTL designed by industry veterans who know what it takes to bring a design to mass production.</p>
-    <p>The ecosystem is partitioned into four modular repositories:</p>
+    <p>The ecosystem is partitioned into five modular repositories:</p>
 
     <h2>Repositories</h2>
     <table>
@@ -77,12 +77,17 @@
             <tr>
                 <td>🧩 <strong><a href="https://github.com/Arvern-Silicon/arvern-ips">arvern-ips</a></strong></td>
                 <td><strong>IP Library</strong></td>
-                <td>Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, a custom-CSR peripheral, a reusable peripheral template, and the debug transport modules (<strong>JTAG, cJTAG, UART and I2C</strong>) that connect a host to the core's Debug Module.</td>
+                <td>Reusable AHB-Lite building blocks: a multi-manager interconnect fabric, ROM/SRAM controllers, ACLINT timer, PLIC interrupt controller, an AHB-to-APB bridge with <strong>GPIO, I2S audio, SPI and a USB host</strong> for HID devices, peripheral templates, a custom-CSR peripheral, and the debug transport modules (<strong>JTAG, cJTAG, UART and I2C</strong>) that connect a host to the core's Debug Module.</td>
+            </tr>
+            <tr>
+                <td>🖥️ <strong><a href="https://github.com/Arvern-Silicon/arvern-belenos">arvern-belenos</a></strong></td>
+                <td><strong>Graphics</strong></td>
+                <td>Belenos, a frame-buffer graphic controller with an optional 2D GPU: fills, copies, blending, textured and affine blits, lines and a hardware cursor, with built-in MIPI-DBI, MIPI-DPI and HDMI drivers, a C driver and an LVGL v9 driver. Five personas scale it from a display controller to a GPU for games. A 0.1.0 preview.</td>
             </tr>
             <tr>
                 <td>🔌 <strong><a href="https://github.com/Arvern-Silicon/arvern-soc">arvern-soc</a></strong></td>
                 <td><strong>Reference SoCs</strong></td>
-                <td>End-to-end integration examples: an ASIC chip example for synthesis and implementation trials, and a working FPGA system for the Terasic <strong>DE0-Nano-SoC</strong> board with firmware, external debug over any of the four transports, and prebuilt bitstreams.</td>
+                <td>End-to-end integration examples: an ASIC chip example for synthesis and implementation trials, a working FPGA system for the Terasic <strong>DE0-Nano-SoC</strong> with an LCD, and a small game console on the Sipeed <strong>Tang Console 138K</strong> (LCD or HDMI, USB, audio, microSD, games and LVGL), each with firmware, external debug and prebuilt bitstreams.</td>
             </tr>
             <tr>
                 <td>🛠️ <strong><a href="https://github.com/Arvern-Silicon/arvern-tools">arvern-tools</a></strong></td>
@@ -96,7 +101,8 @@
     <ul>
         <li><strong>Exploring the architecture?</strong> Read the <strong><a href="https://github.com/Arvern-Silicon/arvern">arvern</a></strong> core README for the ISA specs, CSR inventory, and performance configuration options.</li>
         <li><strong>Building a custom system?</strong> Grab the modular building blocks you need from <strong><a href="https://github.com/Arvern-Silicon/arvern-ips">arvern-ips</a></strong>.</li>
-        <li><strong>Want to see it run?</strong> Check out <strong><a href="https://github.com/Arvern-Silicon/arvern-soc">arvern-soc</a></strong> for the DE0-Nano-SoC FPGA system and the ASIC synthesis example.</li>
+        <li><strong>Need a display?</strong> <strong><a href="https://github.com/Arvern-Silicon/arvern-belenos">arvern-belenos</a></strong> drives LCDs and HDMI, with a GPU, a C driver and LVGL.</li>
+        <li><strong>Want to see it run?</strong> Check out <strong><a href="https://github.com/Arvern-Silicon/arvern-soc">arvern-soc</a></strong> for the DE0-Nano-SoC and Tang Console 138K FPGA systems and the ASIC synthesis example.</li>
         <li><strong>Debugging firmware?</strong> Connect to the core with OpenOCD or a J-Link, or with <strong><a href="https://github.com/Arvern-Silicon/arvern-tools">arvern-tools</a></strong> over UART, I2C or JTAG.</li>
     </ul>
 
@@ -108,7 +114,7 @@
     </ul>
 
     <h2>Latest releases</h2>
-    <p>What changed, and how to upgrade from the preview: the release notes of the <a href="https://github.com/Arvern-Silicon/arvern/blob/main/CHANGELOG.md">core</a>, <a href="https://github.com/Arvern-Silicon/arvern-ips/blob/main/CHANGELOG.md">IPs</a>, <a href="https://github.com/Arvern-Silicon/arvern-soc/blob/main/CHANGELOG.md">SoC examples</a> and <a href="https://github.com/Arvern-Silicon/arvern-tools/blob/main/CHANGELOG.md">tools</a>.</p>
+    <p>What changed, and how to upgrade from the preview: the release notes of the <a href="https://github.com/Arvern-Silicon/arvern/blob/main/CHANGELOG.md">core</a>, <a href="https://github.com/Arvern-Silicon/arvern-ips/blob/main/CHANGELOG.md">IPs</a>, <a href="https://github.com/Arvern-Silicon/arvern-soc/blob/main/CHANGELOG.md">SoC examples</a>, <a href="https://github.com/Arvern-Silicon/arvern-belenos/blob/main/CHANGELOG.md">graphics</a> and <a href="https://github.com/Arvern-Silicon/arvern-tools/blob/main/CHANGELOG.md">tools</a>.</p>
 
     <h2>License</h2>
     <p>All repositories in the <a href="https://github.com/Arvern-Silicon"><strong>Arvern Silicon</strong></a> ecosystem are licensed under the <strong>BSD 3-Clause</strong> license.</p>
